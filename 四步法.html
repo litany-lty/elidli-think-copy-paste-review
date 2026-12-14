@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>四步法 · 李丰一</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  --ink: #122749;
+  --blue: #1c419d;
+  --sky: #c3fbef;
+  --pale: #d7e0ef;
+  --paper: #fff;
+  --serif: "STIX Two Text", Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --pad: clamp(22px, 4vw, 56px);
+  --example-pad: clamp(22px, 3vw, 42px);
+  --line: 31px;
+}
+body {
+  margin: 0; padding: clamp(12px, 3vw, 48px) 20px 18px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6; background: #e7ecf4; color: var(--ink); -webkit-text-size-adjust: 100%;
+}
+button, select, textarea { font: inherit; color: inherit; border: 0; background: none; margin: 0 }
+button, select, summary { cursor: pointer }
+button { min-height: 44px; padding: 6px 10px; border-radius: 7px; font-weight: 550 }
+button:hover { background: #eff4fb }
+button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #518ae2; outline-offset: 3px }
+h1, h2, p { margin: 0 }
+main, footer, noscript > div { max-width: 1136px; margin: 0 auto }
+main {
+  display: grid; grid-template-columns: minmax(0, 1.78fr) minmax(290px, 1fr);
+  background: var(--paper); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 2px 3px #172c530d, 0 12px 44px #142d5512;
+}
+header, .example-head, .actions, .byline, .dialog-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+header, .actions { padding: 0 var(--pad) }
+header { min-height: 118px }
+h1 { display: flex; gap: 18px; align-items: center; font: 800 44px/1.1 var(--serif); letter-spacing: .02em }
+:lang(en) h1 { letter-spacing: -.04em }
+.fold { position: relative; display: inline-block; width: 47px; height: 44px; flex-shrink: 0 }
+.fold i { position: absolute; top: 3px; width: 17px; height: 37px; transform: skew(-17deg); background: #14357e }
+.fold i:nth-child(2) { left: 9px; background: #2758c1 }
+.fold i:nth-child(3) { left: 18px; background: #729cec }
+.fold i:nth-child(4) { left: 27px; background: #85e1d0 }
+.tools { display: flex; gap: 8px; color: #31486f; font-size: 15px }
+.example-head, .example, .byline { color: white; background: var(--blue); padding: 0 var(--example-pad) }
+.example-head { gap: 16px }
+.example-head label { color: var(--sky); font-size: 15px; font-weight: 600; flex-shrink: 0 }
+.pick { flex: 1; position: relative; display: flex; border-bottom: 1px solid #b4cbff90 }
+.pick::after {
+  position: absolute; right: 5px; top: 16px; content: ""; width: 8px; height: 8px;
+  border-right: 2px solid var(--sky); border-bottom: 2px solid var(--sky);
+  transform: rotate(45deg); pointer-events: none;
+}
+select { appearance: none; -webkit-appearance: none; padding: 0 22px 0 3px; width: 100%; min-height: 46px; font-size: 17px; font-weight: 600 }
+select:focus-visible { outline-color: var(--sky) }
+option { color: var(--ink); background: white }
+.step { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; grid-template-rows: auto 1fr }
+.question, .writing { min-width: 0; margin: 0 var(--pad); grid-column: 1 }
+.question { padding-top: 21px; border-top: 1px solid var(--pale) }
+.question label { display: flex; align-items: baseline; gap: 12px 20px; cursor: text; line-height: 1.45 }
+.question strong { font: 800 25px/1.35 var(--serif); color: #173e94; flex: 0 0 106px }
+.question span { font-size: 16px; color: #273d60; font-weight: 500 }
+.writing { padding: 7px 0 22px }
+.writing textarea, .on-paper {
+  display: block; width: 100%; height: calc(2 * var(--line)); padding: 0 2px;
+  font-size: 17px; line-height: var(--line); resize: none;
+  border-radius: 0; caret-color: #193880; overflow: hidden;
+  background-image: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), #dde6f2 calc(var(--line) - 1px) var(--line));
+}
+.writing textarea:focus { outline: 2px solid #3568c5; outline-offset: 4px; background-color: #f8fbff }
+.writing textarea::placeholder { color: #5f7296; opacity: 1 }
+.example { grid-column: 2; grid-row: 1 / span 2; display: flex }
+.example p { flex: 1; border-top: 1px solid #ffffff45; padding: 24px 0; font-size: 16px; line-height: 1.85; text-wrap: pretty }
+:lang(en) .example p { line-height: 1.56 }
+.actions { padding-block: 15px 27px; justify-content: flex-end; gap: 12px; flex-wrap: wrap }
+.button { padding: 10px 20px; border: 1px solid #c5d1e8 }
+.primary { background: var(--blue); color: white; border-color: var(--blue) }
+.primary:hover { background: #142f78 }
+.byline { font-size: 14px; color: #d9e7ff; justify-content: flex-start; gap: 9px }
+#author { font-weight: 600; color: white; font-size: 16px }
+footer { display: flex; justify-content: space-between; gap: 16px; padding: 16px 3px 0; font-size: 14px; color: #495e80 }
+summary { white-space: nowrap }
+details[open] { max-width: min(60%, 560px) }
+pre { white-space: pre-wrap; font: inherit; overflow-wrap: anywhere }
+.on-paper, .print-only { display: none }
+#save-status:empty { display: none }
+#save-status { margin-right: auto; font-size: 14px; color: var(--blue) }
+dialog {
+  color: var(--ink); width: min(660px, 94vw); background: white; padding: 22px 28px 28px;
+  border: 0; box-shadow: 0 15px 50px #0d24473d; border-radius: 14px;
+}
+dialog::backdrop { background: #10234870 }
+dialog textarea {
+  display: block; border: 1px solid #bfcee4; border-radius: 5px; background: #f9fbff;
+  width: 100%; height: min(50vh, 420px); padding: 14px; margin-block: 14px;
+  resize: vertical; font-size: 16px; line-height: 1.7;
+}
+dialog textarea:focus-visible { outline: 2px solid #346cd0 }
+#copy-status { color: #244990; font-size: 14px }
+#copy { flex-shrink: 0 }
+#close { font-size: 26px; width: 44px; line-height: 1 }
+noscript > div { margin-top: 24px }
+@supports not (grid-template-columns: subgrid) {
+  .step { grid-template-columns: minmax(0, 1.78fr) minmax(290px, 1fr) }
+}
+@media (max-width: 950px) {
+  :root { --pad: 28px; --example-pad: 24px }
+  h1 { font-size: 36px; gap: 12px }
+  .question label { flex-wrap: wrap; gap: 4px 12px }
+  .question strong { flex: 0 0 auto }
+  .question span { font-size: 15px }
+  .tools { gap: 0 }
+  .tools button { padding-inline: 7px }
+  .example p { font-size: 15px }
+}
+@media (max-width: 800px) {
+  body { padding: 0; background: white }
+  main { display: block; border-radius: 0; box-shadow: none }
+  header { min-height: 86px }
+  .example-head { min-height: 62px; padding: 6px var(--pad) }
+  .pick { max-width: 345px; border: 0 }
+  .pick::after { top: 15px }
+  select { text-align: right; text-align-last: right; font-size: 16px; padding-right: 28px }
+  .step { display: flex; flex-direction: column; padding-inline: var(--pad) }
+  .question, .writing { margin: 0 }
+  .question { border-color: #c9d4e5; padding-block: 20px 10px }
+  .step:first-of-type .question { border: 0 }
+  .question label { display: block }
+  .question strong { display: block; font-size: 24px; margin-bottom: 4px }
+  .question span { font-size: 16px }
+  .example { order: 1; background: #eff4fc; color: #39537e; padding: 0 14px; border-left: 3px solid #7391db }
+  .example p { border: 0; padding-block: 9px; font-size: 14px; line-height: 1.7 }
+  .writing { order: 2; padding: 10px 0 25px }
+  .actions { padding-block: 4px 22px; justify-content: space-between }
+  .actions .button { flex: 1; padding-inline: 6px; font-size: 15px }
+  #save-status { flex-basis: 100% }
+  .byline { padding: 17px var(--pad); background: #eaf0fb; color: #3c5277; font-size: 14px }
+  #author { color: #123278; font-size: 15px }
+  footer { padding: 14px var(--pad) 26px; flex-wrap: wrap; font-size: 13px }
+  details[open] { max-width: 100% }
+}
+@media (max-width: 500px) {
+  :root { --pad: 20px }
+  h1 { font-size: 32px; gap: 6px }
+  .fold { width: 38px; transform-origin: left center; transform: scale(.74) }
+  .tools button { font-size: 14px }
+  :lang(en) h1 { font-size: 28px }
+  dialog { padding: 14px 18px 22px }
+}
+@media (max-width: 375px) {
+  :root { --pad: 15px }
+  :lang(en) .fold { display: none }
+  :lang(en) h1 { font-size: 24px }
+}
+@page { margin: 16mm }
+@media print {
+  body { padding: 0; background: white; color: #000; font-size: 11pt }
+  main { display: block; border-radius: 0; box-shadow: none }
+  header { min-height: auto; padding: 0 0 7mm; align-items: baseline }
+  h1, :lang(en) h1 { font-size: 26pt; color: #000 }
+  .fold, .tools, .example-head, .example, .writing textarea, .actions, .byline, footer, dialog, noscript { display: none !important }
+  .print-only { display: block; font-size: 10pt }
+  .step { display: block; padding: 0; break-inside: avoid }
+  .question, .writing { padding: 0; margin: 0; border: 0 }
+  .question label { display: flex; gap: 3mm; align-items: baseline; border-top: .4mm solid #808998; padding-top: 4mm }
+  .question strong { font-size: 15pt; color: #000; flex-basis: auto }
+  .question span { font-size: 11pt; color: #132031 }
+  .on-paper { display: block; white-space: pre-wrap; overflow-wrap: anywhere; height: auto; min-height: 34mm; background: none; margin: 3mm 0 4mm; font: 11pt/1.6 sans-serif; overflow: visible }
+  .on-paper:empty { border-bottom: .2mm solid #bcc5ce }
+}
+</style>
+<noscript><style>
+.tools, .actions, .example-head select, .pick::after { display: none }
+.pick::before { content: "出门不落东西" }
+.writing textarea { resize: vertical; overflow: auto }
+@media print { .writing textarea { display: block !important } .on-paper {display: none} }
+</style></noscript>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span class="fold" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="title">四步法</span></h1>
+    <div class="tools">
+      <button id="lang" lang="en">English</button>
+      <button id="print">打印</button>
+    </div>
+    <span class="print-only">李丰一 · @elidlicom</span>
+  </header>
+  <div class="example-head">
+    <label for="examples" id="sample">看例子</label>
+    <span class="pick"><select id="examples"><option value="0">出门不落东西</option>
+<option value="1">交接一件工作</option>
+<option value="2">学会算折扣</option>
+<option value="3">修复空行计数</option>
+<option value="4">选活动场地</option>
+<option value="5">做一张海报</option></select></span>
+  </div>
+    <section class="step">
+      <div class="question">
+        <label for="note0"><strong>真正思考</strong><span>我到底想要什么？它是什么，能干什么？</span></label>
+      </div>
+      <div class="writing">
+        <textarea id="note0" rows="2" spellcheck="true" dir="auto"></textarea>
+        <div class="on-paper" dir="auto"></div>
+      </div>
+      <div class="example"><p>明早八点前带齐钥匙、工牌和门卡出门，省得回家取。</p></div>
+    </section>
+    <section class="step">
+      <div class="question">
+        <label for="note1"><strong>复制</strong><span>我要留什么、舍什么？哪里可以自由发挥？</span></label>
+      </div>
+      <div class="writing">
+        <textarea id="note1" rows="2" spellcheck="true" dir="auto"></textarea>
+        <div class="on-paper" dir="auto"></div>
+      </div>
+      <div class="example"><p>出差时把证件放在随身包的同一格，就很少漏带。管用的是固定位置。</p></div>
+    </section>
+    <section class="step">
+      <div class="question">
+        <label for="note2"><strong>粘贴</strong><span>先做哪一版？这轮最值得改什么？</span></label>
+      </div>
+      <div class="writing">
+        <textarea id="note2" rows="2" spellcheck="true" dir="auto"></textarea>
+        <div class="on-paper" dir="auto"></div>
+      </div>
+      <div class="example"><p>今晚选好明天的背包，把三样东西放进同一个内袋。换包时一起转移。</p></div>
+    </section>
+    <section class="step">
+      <div class="question">
+        <label for="note3"><strong>验收</strong><span>我满意吗？用起来怎样？下一轮改哪里？</span></label>
+      </div>
+      <div class="writing">
+        <textarea id="note3" rows="2" spellcheck="true" dir="auto"></textarea>
+        <div class="on-paper" dir="auto"></div>
+      </div>
+      <div class="example"><p>明早记下出门时间，看看是否赶在八点前出门。有没有为取东西折返？</p></div>
+    </section>
+  <div class="actions">
+    <span id="save-status" role="status"></span>
+    <button class="button" id="save">保存笔记</button>
+    <button class="button primary" id="ai">生成 AI 指令</button>
+  </div>
+  <div class="byline"><span id="author">李丰一</span> @elidlicom</div>
+</main>
+<footer>
+  <span id="hint">只写第一行也可以。笔记保存在你下载的文本里。</span>
+  <details><summary id="licence">使用许可</summary><pre lang="en">MIT License
+
+Copyright (c) 2026 李丰一 (@elidlicom)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+</footer>
+<dialog id="prompt" aria-labelledby="dialog">
+  <div class="dialog-bar">
+    <h2 id="dialog">给 AI 的指令</h2>
+    <button id="close" aria-label="关闭">×</button>
+  </div>
+  <textarea id="promptText" aria-labelledby="dialog" dir="auto"></textarea>
+  <div class="dialog-bar">
+    <span id="copy-status" role="status"></span>
+    <button class="button primary" id="copy">复制指令</button>
+  </div>
+</dialog>
+<noscript><div><h2>给 AI 的指令</h2><pre>请用我使用的语言，按“真正思考、复制、粘贴、验收”帮我把这件事做完。
+
+我到底想要什么？从“是什么”和“干什么”两面弄清想要的感受和实际效果。只追问会改变方向的关键信息。
+从参考和经验里选择有用的部分，辨清我要保留什么、排除什么、哪里允许发挥。没有参考时，提出能试的猜想。
+按我的条件做出可用的一版。简单的事直接完成，复杂的事尽早给我看关键部分。每轮优先解决一类问题，修一处就检查同类问题，保护我已经认可的地方。
+先自行检查、修正并复验，说明实测结果和待验证之处。成品是否合我心意由我判断。根据我的反馈继续打磨，直到满足目标。
+
+只展示对我有用的结果和依据。用我手头的工具就能做的事，直接做。</pre></div></noscript>
+<script>
+"use strict"
+const translations = {
+  "zh": {
+    "title": "四步法",
+    "lang": "English",
+    "print": "打印",
+    "sample": "看例子",
+    "save": "保存笔记",
+    "ai": "生成 AI 指令",
+    "dialog": "给 AI 的指令",
+    "copy": "复制指令",
+    "close": "关闭",
+    "copied": "指令已复制",
+    "manual": "文字已选中，请用系统的复制功能。",
+    "task": "我的任务",
+    "blank": "请在这里写下要完成的事。",
+    "name": "李丰一",
+    "langTag": "zh-CN",
+    "licence": "使用许可",
+    "noteFile": "四步法笔记",
+    "notes": "我的笔记",
+    "saved": "已生成文本文件",
+    "start": "我想……",
+    "hint": "只写第一行也可以。笔记保存在你下载的文本里。",
+    "steps": [
+      [
+        "真正思考",
+        "我到底想要什么？它是什么，能干什么？"
+      ],
+      [
+        "复制",
+        "我要留什么、舍什么？哪里可以自由发挥？"
+      ],
+      [
+        "粘贴",
+        "先做哪一版？这轮最值得改什么？"
+      ],
+      [
+        "验收",
+        "我满意吗？用起来怎样？下一轮改哪里？"
+      ]
+    ],
+    "examples": [
+      [
+        "出门不落东西",
+        "明早八点前带齐钥匙、工牌和门卡出门，省得回家取。",
+        "出差时把证件放在随身包的同一格，就很少漏带。管用的是固定位置。",
+        "今晚选好明天的背包，把三样东西放进同一个内袋。换包时一起转移。",
+        "明早记下出门时间，看看是否赶在八点前出门。有没有为取东西折返？"
+      ],
+      [
+        "交接一件工作",
+        "接班人看完一条消息，就知道该做什么、何时做、出问题找谁。",
+        "借用上次顺利交班的做法，把下一步和备用方案写在一起。",
+        "写给小夏的消息可以是“明早九点试一下西厅投影。连不上就换备用线，仍有问题找前台小林。”",
+        "请小夏说说第一步和两次失败后的处理办法。哪处还得追问，就补哪处。"
+      ],
+      [
+        "学会算折扣",
+        "看到新标价和折扣，能自己算出实付金额，也能讲清原因。",
+        "例题里八折付原价的八成。先找要付的比例，再乘原价。",
+        "原价 80 元，打七五折。每 100 元付 75 元，所以 80 × 0.75 = 60 元。",
+        "换成 120 元打六折，先独立算，再用“省了 48 元”反推，实付应为 72 元。"
+      ],
+      [
+        "修复空行计数",
+        "名单里有空行时，导入人数仍然准确。重名的两个人都要保留。",
+        "现有预览会先去掉行首尾的空白，再跳过空行。复用同一个判断。",
+        "让导入和预览共用有效行判断。先用两条同名记录，中间夹一行空格来试。",
+        "预览和导入都应为 2。再试空文件和正常名单，并核对原来的顺序。"
+      ],
+      [
+        "选活动场地",
+        "让 12 人参加读书会，能围坐交谈，场租最多 300 元。",
+        "上次大家听得清，因为座位能围成一圈。借用这个判断标准。",
+        "假设甲场地 260 元但座椅固定排成三排，乙场地 290 元且能围坐。暂选乙。",
+        "订前确认总价、可用时段和 12 人围坐的布置。任一条件不满足就重新比较。"
+      ],
+      [
+        "做一张海报",
+        "像一张安静的旧书签，手机上也能一眼看清活动、时间和地点。",
+        "留下旧书签的纸色，借车站路牌的层次。舍掉促销字样，插画可以自由画。",
+        "先写“周末旧书市集”和“周六下午两点，西门广场”。这轮只改字号和间距，保留纸色。",
+        "请朋友看手机缩略图，复述三项信息。我再看那股安静的感觉还在不在。"
+      ]
+    ],
+    "prompt": "请用我使用的语言，按“真正思考、复制、粘贴、验收”帮我把这件事做完。\n\n我到底想要什么？从“是什么”和“干什么”两面弄清想要的感受和实际效果。只追问会改变方向的关键信息。\n从参考和经验里选择有用的部分，辨清我要保留什么、排除什么、哪里允许发挥。没有参考时，提出能试的猜想。\n按我的条件做出可用的一版。简单的事直接完成，复杂的事尽早给我看关键部分。每轮优先解决一类问题，修一处就检查同类问题，保护我已经认可的地方。\n先自行检查、修正并复验，说明实测结果和待验证之处。成品是否合我心意由我判断。根据我的反馈继续打磨，直到满足目标。\n\n只展示对我有用的结果和依据。用我手头的工具就能做的事，直接做。"
+  },
+  "en": {
+    "title": "The four steps",
+    "lang": "中文",
+    "print": "Print",
+    "sample": "Example",
+    "save": "Save notes",
+    "ai": "Create AI prompt",
+    "dialog": "AI prompt",
+    "copy": "Copy prompt",
+    "close": "Close",
+    "copied": "Copied",
+    "manual": "Text selected. Use the copy command on your device.",
+    "task": "My task",
+    "blank": "Write the task here.",
+    "name": "Li Fengyi",
+    "langTag": "en",
+    "licence": "License",
+    "noteFile": "Four steps",
+    "notes": "My notes",
+    "saved": "Text file created",
+    "start": "I want to…",
+    "hint": "Start with just one line. Save your notes as a text file.",
+    "steps": [
+      [
+        "Think",
+        "What do I want it to be and do?"
+      ],
+      [
+        "Copy",
+        "What will I keep, leave out or vary?"
+      ],
+      [
+        "Paste",
+        "What can I try now? What matters most this round?"
+      ],
+      [
+        "Review",
+        "Does it work and feel right to me? What would I change?"
+      ]
+    ],
+    "examples": [
+      [
+        "Leave on time",
+        "Leave by eight with my keys, badge and door card in one trip.",
+        "My travel documents rarely go missing when I keep them in the same pocket.",
+        "Put all three in the inside pocket of tomorrow’s bag tonight. Move them together if I switch bags.",
+        "Check the pocket at the door and note the time. Did I leave by eight? Did I have to come back for anything?"
+      ],
+      [
+        "Hand over a task",
+        "The next person should know what to do, when to do it and who can help.",
+        "Our last handover worked because the next action and the backup plan appeared together.",
+        "“Sam, test the west hall projector at nine tomorrow. If it fails, try the spare cable, then call Lin at reception.”",
+        "Ask Sam to describe the first action and what to do if both attempts fail. Fill any gaps."
+      ],
+      [
+        "Learn discounts",
+        "Work out a sale price for an unfamiliar example and explain why.",
+        "An example with 20% off leaves 80% to pay. Find the fraction to pay first.",
+        "With 25% off an item priced at 80, pay 75% of the price. 80 × 0.75 = 60.",
+        "Try 40% off 120. Check by subtracting the saving of 48. The answer should be 72."
+      ],
+      [
+        "Fix a row count",
+        "Import the correct number of names despite blank lines. Keep people who share a name.",
+        "The preview already trims whitespace and skips empty rows. Reuse that rule.",
+        "Share the row check between import and preview. Try two identical names with a line of spaces between them.",
+        "Both counts should be 2. Check an empty file, a regular list and the original order."
+      ],
+      [
+        "Choose a venue",
+        "Seat 12 readers in a circle for a book club, with a budget of 300.",
+        "Last time, everyone could hear because the chairs formed a circle. Use that criterion.",
+        "A costs 260 with fixed rows. B costs 290 with movable chairs. Choose B provisionally.",
+        "Before booking, verify the full price, the time slot and a circle of 12 seats. Reconsider if any check fails."
+      ],
+      [
+        "Design a poster",
+        "Give it the quiet feel of an old bookmark. Make the event, time and place clear on a phone.",
+        "Keep the paper color and borrow the hierarchy of a station sign. Leave out sales language. Experiment with the illustration.",
+        "Set “Used book fair” above “Saturday at 2 pm, West Gate Square”. Adjust type size and spacing this round. Keep the paper color.",
+        "Ask a friend to recall all three details from a thumbnail. Then decide if the poster still feels quiet to me."
+      ]
+    ],
+    "prompt": "Help me complete this task in my language using Think, Copy, Paste, Review.\n\nClarify what I want it to be and do, including how it should feel and the effect it should have. Ask only questions that change the direction.\nSelect useful parts from references and experience. Identify what to keep, what to exclude and where to experiment. If there is no reference, start with a testable guess.\nAdapt it to my situation. Deliver simple results directly. For complex work, show a meaningful early version. Focus on one kind of issue at a time, look for similar cases and protect what I have approved.\nTest, fix and check again. Tell me what you verified and what remains open. Let me decide whether the result is right for me. Use my feedback to guide the next round.\n\nShow the result and the evidence I need. Use the tools available to finish what you can."
+  }
+}
+const element = id => document.getElementById(id)
+const fields = Array.from(document.querySelectorAll(".writing textarea"))
+const samples = element("examples")
+const promptBox = element("prompt")
+const promptText = element("promptText")
+let language = "zh"
+
+function resizeField(field) {
+  field.style.height = "auto"
+  field.style.height = field.scrollHeight + "px"
+  field.nextElementSibling.textContent = field.value
+}
+
+function showSample() {
+  const row = translations[language].examples[samples.selectedIndex]
+  document.querySelectorAll(".example p").forEach((item, index) => {
+    item.textContent = row[index + 1]
+  })
+}
+
+function translate() {
+  const text = translations[language]
+  document.documentElement.lang = text.langTag
+  document.title = text.title + " · " + text.name
+  for (const id of ["title","lang","print","sample","save","ai","dialog","copy","licence","hint"]) {
+    element(id).textContent = text[id]
+  }
+  element("author").textContent = text.name
+  fields[0].placeholder = text.start
+  document.querySelector(".print-only").textContent = text.name + " · @elidlicom"
+  element("lang").lang = language === "zh" ? "en" : "zh-CN"
+  element("close").setAttribute("aria-label",text.close)
+  element("save-status").textContent = ""
+  fields.forEach((field,index) => {
+    const label = field.labels[0]
+    label.querySelector("strong").textContent = text.steps[index][0]
+    label.querySelector("span").textContent = text.steps[index][1]
+    resizeField(field)
+  })
+  Array.from(samples.options).forEach((option,index) => {
+    option.textContent = text.examples[index][0]
+  })
+  showSample()
+}
+
+function entries(includeEmpty) {
+  const text = translations[language]
+  const lines = []
+  fields.forEach((field,index) => {
+    const value = field.value.trim()
+    const [step, question] = text.steps[index]
+    if (includeEmpty) lines.push(step + "  " + question + "\n" + value)
+    else if (value) lines.push(step + "\n" + value)
+  })
+  return lines.join("\n\n")
+}
+
+function openPrompt() {
+  const text = translations[language]
+  const written = entries(false)
+  const notes = written ? text.notes + "\n\n" + written : text.task + "\n[" + text.blank + "]"
+  promptText.value = text.prompt + "\n\n" + notes
+  element("copy-status").textContent = ""
+  if (typeof promptBox.showModal === "function") promptBox.showModal()
+  else {
+    promptBox.setAttribute("open","")
+    promptBox.scrollIntoView()
+  }
+  promptText.scrollTop = 0
+}
+
+async function copyPrompt() {
+  const text = translations[language]
+  let copied = false
+  try {
+    await navigator.clipboard.writeText(promptText.value)
+    copied = true
+  } catch {
+    promptText.focus()
+    promptText.select()
+    try { copied = document.execCommand("copy") } catch {}
+  }
+  element("copy-status").textContent = copied ? text.copied : text.manual
+}
+
+function saveNotes() {
+  const text = translations[language]
+  const content = text.title + "\n\n" + entries(true) + "\n"
+  const file = new Blob(["\uFEFF",content],{ type:"text/plain;charset=utf-8" })
+  const link = document.createElement("a")
+  link.href = URL.createObjectURL(file)
+  link.download = text.noteFile + ".txt"
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(link.href),30000)
+  element("save-status").textContent = text.saved
+}
+
+fields.forEach(field => field.addEventListener("input", () => {
+  resizeField(field)
+  element("save-status").textContent = ""
+}))
+element("lang").onclick = () => {
+  language = language === "zh" ? "en" : "zh"
+  translate()
+}
+samples.onchange = showSample
+element("ai").onclick = openPrompt
+element("copy").onclick = copyPrompt
+promptText.oninput = () => { element("copy-status").textContent = "" }
+element("close").onclick = () => {
+  if (typeof promptBox.close === "function") promptBox.close()
+  else promptBox.removeAttribute("open")
+}
+element("save").onclick = saveNotes
+element("print").onclick = () => window.print()
+window.addEventListener("beforeprint", () => fields.forEach(field => {
+  field.nextElementSibling.textContent = field.value
+}))
+window.addEventListener("resize", () => {
+  if (!window.matchMedia("print").matches) fields.forEach(resizeField)
+})
+translate()
+</script>
+</body>
+</html>

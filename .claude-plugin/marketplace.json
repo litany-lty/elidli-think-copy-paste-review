@@ -1,0 +1,24 @@
+{
+  "name": "think-copy-paste-review-skill",
+  "owner": {
+    "name": "elidlicom",
+    "url": "https://x.com/elidlicom"
+  },
+  "description": "李丰一的四步法，供个人、团队和 AI 助手把目标落实成能检验的结果。",
+  "plugins": [
+    {
+      "name": "elidli-think-copy-paste-review",
+      "source": "./",
+      "description": "李丰一的四步法（CV 大法）。想清表现和功能，从参考中取舍，动手做一版。AI 自检和排查同类问题，由使用者亲自验收。可用于学习、协作、决策、排错和创作。",
+      "version": "1.4.0",
+      "author": {
+        "name": "李丰一 (@elidlicom)",
+        "url": "https://x.com/elidlicom"
+      },
+      "license": "MIT",
+      "keywords": ["problem-solving", "learning", "decisions", "workflow", "creative", "review", "prompt"],
+      "strict": false,
+      "skills": ["./skills/elidli-think-copy-paste-review"]
+    }
+  ]
+}
