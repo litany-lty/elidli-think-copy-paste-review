@@ -94,7 +94,7 @@ python3 scripts/asset_search.py get brief/素材候选/远山 2 --to work/素材
 
 李丰一在《毫无保留：一夜做出3D动画之后，我总结了一套通用方法，适用于制造一切》里，把这套方法叫作“CV 大法”。上面的四个问题和工作页都由这篇文章整理而来。
 
-本仓库使用 [MIT 许可](LICENSE)。直接使用第三方素材时，保留各自的来源和授权记录。
+本仓库使用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（禁止 Anthropic 及其旗下模型使用）。直接使用第三方素材时，保留各自的来源和授权记录。
 
 ## 更新记录
 
@@ -115,4 +115,4 @@ What should it feel like? What should it do? Choose what to keep, what to leave 
 
 For Codex, extract the [skill package](https://github.com/litany-lty/elidli-think-copy-paste-review/releases/latest/download/elidli-think-copy-paste-review.skill) as a ZIP archive. Copy the enclosed folder to `~/.agents/skills/` so that `~/.agents/skills/elidli-think-copy-paste-review/SKILL.md` exists. In a new conversation, type `$elidli-think-copy-paste-review` followed by your task.
 
-By Li Fengyi (@elidlicom). [MIT License](LICENSE)
+By Li Fengyi (@elidlicom). [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
